@@ -8,4 +8,34 @@
     <string name="error_server">Server error. Please try again later</string>
     <string name="error_disk_full">Not enough storage space</string>
     <string name="error_unknown">Something went wrong</string>
+
+    <!-- Auth -->
+    <string name="auth_brand">FlyDubai</string>
+    <string name="auth_name_label">Full name</string>
+    <string name="auth_email_label">Email</string>
+    <string name="auth_password_label">Password</string>
+    <string name="auth_password_hint">At least %1$d characters</string>
+    <string name="auth_show_password">Show</string>
+    <string name="auth_hide_password">Hide</string>
+
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to book your next bus trip</string>
+    <string name="login_button">Sign in</string>
+    <string name="login_no_account">Don\'t have an account?</string>
+    <string name="login_create_account">Create account</string>
+
+    <string name="register_title">Create account</string>
+    <string name="register_subtitle">Sign up to start booking trips</string>
+    <string name="register_button">Create account</string>
+    <string name="register_have_account">Already have an account?</string>
+    <string name="register_sign_in">Sign in</string>
+
+    <string name="auth_error_invalid_email">Enter a valid email address</string>
+    <string name="auth_error_password_required">Enter your password</string>
+    <string name="auth_error_password_too_short">Password must be at least %1$d characters</string>
+    <string name="auth_error_password_too_long">Password must be at most %1$d characters</string>
+    <string name="auth_error_name_required">Enter your name</string>
+    <string name="auth_error_invalid_credentials">Wrong email or password</string>
+    <string name="auth_error_email_taken">This email is already registered</string>
+    <string name="auth_error_check_details">Please check the details you entered</string>
 </resources>

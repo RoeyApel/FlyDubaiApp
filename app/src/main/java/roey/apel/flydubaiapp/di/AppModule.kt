@@ -1,6 +1,9 @@
 package roey.apel.flydubaiapp.di
 
+import org.koin.android.annotation.KoinViewModel
 import org.koin.core.annotation.Module
+import roey.apel.flydubaiapp.MainViewModel
+import roey.apel.flydubaiapp.core.domain.repository.SessionStorage
 import roey.apel.flydubaiapp.feature.auth.di.AuthModule
 import roey.apel.flydubaiapp.feature.booking.di.BookingModule
 import roey.apel.flydubaiapp.feature.history.di.HistoryModule
@@ -15,4 +18,9 @@ import roey.apel.flydubaiapp.feature.search.di.SearchModule
         HistoryModule::class,
     ],
 )
-class AppModule
+class AppModule {
+
+    // Declared here because the root package isn't component-scanned (that would rescan every feature).
+    @KoinViewModel
+    fun mainViewModel(sessionStorage: SessionStorage): MainViewModel = MainViewModel(sessionStorage)
+}

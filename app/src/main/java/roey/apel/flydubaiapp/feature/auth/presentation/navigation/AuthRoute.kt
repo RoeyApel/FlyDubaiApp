@@ -5,5 +5,8 @@ import kotlinx.serialization.Serializable
 
 sealed interface AuthRoute : NavKey {
     @Serializable
-    data object Auth : AuthRoute
+    data object Login : AuthRoute
+
+    @Serializable
+    data object Register : AuthRoute
 }

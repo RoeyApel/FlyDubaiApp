@@ -1,6 +1,7 @@
 package roey.apel.flydubaiapp.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
@@ -17,16 +18,31 @@ import roey.apel.flydubaiapp.feature.history.presentation.navigation.historyEntr
 import roey.apel.flydubaiapp.feature.search.presentation.navigation.SearchRoute
 import roey.apel.flydubaiapp.feature.search.presentation.navigation.searchEntries
 
-/** The app's single back stack and NavDisplay. Features only receive navigation callbacks. */
+/**
+ * The app's single back stack and NavDisplay. Features only receive navigation callbacks.
+ * Moving between the logged-in and logged-out parts of the app is driven by [isLoggedIn] alone.
+ */
 @Composable
-fun AppNavGraph(modifier: Modifier = Modifier) {
-    // TODO: start on SearchRoute.Search when a token is already stored.
-    val backStack = rememberNavBackStack(AuthRoute.Auth)
+fun AppNavGraph(
+    isLoggedIn: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val backStack = rememberNavBackStack(startRoute(isLoggedIn))
     val navigate: (NavKey) -> Unit = { backStack.add(it) }
     val onBack: () -> Unit = { backStack.removeLastOrNull() }
     val navigateToHome: () -> Unit = {
         backStack.clear()
         backStack.add(SearchRoute.Search)
+    }
+
+    // Runs on login, logout, token expiry and 401s, and when a restored back stack no longer
+    // matches the session. Auth screens are only reachable while logged out, and vice versa.
+    LaunchedEffect(isLoggedIn) {
+        val isOnAuthScreens = backStack.all { it is AuthRoute }
+        if (isLoggedIn == isOnAuthScreens) {
+            backStack.clear()
+            backStack.add(startRoute(isLoggedIn))
+        }
     }
 
     NavDisplay(
@@ -38,7 +54,10 @@ fun AppNavGraph(modifier: Modifier = Modifier) {
             rememberViewModelStoreNavEntryDecorator(),
         ),
         entryProvider = entryProvider {
-            authEntries(onAuthenticated = navigateToHome)
+            authEntries(
+                navigate = navigate,
+                onBack = onBack,
+            )
             searchEntries(
                 navigate = navigate,
                 onBack = onBack,
@@ -54,3 +73,6 @@ fun AppNavGraph(modifier: Modifier = Modifier) {
         },
     )
 }
+
+private fun startRoute(isLoggedIn: Boolean): NavKey =
+    if (isLoggedIn) SearchRoute.Search else AuthRoute.Login

@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">FlyDubaiApp</string>
+
+    <string name="error_no_internet">No internet connection</string>
+    <string name="error_request_timeout">The request timed out</string>
+    <string name="error_unauthorized">Please sign in again</string>
+    <string name="error_conflict">This seat was just taken. Please pick another one</string>
+    <string name="error_server">Server error. Please try again later</string>
+    <string name="error_disk_full">Not enough storage space</string>
+    <string name="error_unknown">Something went wrong</string>
+</resources>

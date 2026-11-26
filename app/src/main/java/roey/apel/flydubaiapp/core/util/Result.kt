@@ -33,3 +33,5 @@ inline fun <T, E : Error> Result<T, E>.onFailure(action: (E) -> Unit): Result<T,
 }
 
 fun <T, E : Error> Result<T, E>.asEmptyResult(): EmptyResult<E> = map { }
+
+fun <T, E : Error> Result<T, E>.errorOrNull(): E? = (this as? Result.Error)?.error

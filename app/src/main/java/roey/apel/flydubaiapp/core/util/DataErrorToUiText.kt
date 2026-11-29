@@ -2,6 +2,7 @@ package roey.apel.flydubaiapp.core.util
 
 import roey.apel.flydubaiapp.R
 
+// TODO: belongs in presentation layer
 fun DataError.toUiText(): UiText {
     val resId = when (this) {
         DataError.Network.NO_INTERNET -> R.string.error_no_internet

@@ -8,6 +8,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import roey.apel.flydubaiapp.core.domain.repository.SessionStorage
 
+// TODO: usually it isn't handled this way, but if you do then you should move these to the presentation layer
+
 /** Follows the stored session for the whole app: login, logout, expiry and 401s all show up here. */
 class MainViewModel(
     sessionStorage: SessionStorage,

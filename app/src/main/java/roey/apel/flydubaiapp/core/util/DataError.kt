@@ -1,5 +1,6 @@
 package roey.apel.flydubaiapp.core.util
 
+// TODO: belongs in data layer
 sealed interface DataError : Error {
     enum class Network : DataError {
         BAD_REQUEST,

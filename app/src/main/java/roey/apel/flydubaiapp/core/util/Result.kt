@@ -1,5 +1,7 @@
 package roey.apel.flydubaiapp.core.util
 
+// TODO: belongs in domain
+
 /** Marker for every typed error that can travel inside a [Result]. */
 interface Error
 

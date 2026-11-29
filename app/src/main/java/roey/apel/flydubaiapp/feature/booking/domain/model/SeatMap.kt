@@ -10,6 +10,7 @@ data class SeatMap(
     val takenSeats: List<TakenSeat>,
 )
 
+// TODO: i would not save this as a different data structure, instead attach SeatStatus to the seat data structure
 data class TakenSeat(
     val seat: Seat,
     val isMine: Boolean,

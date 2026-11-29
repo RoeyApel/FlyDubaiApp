@@ -5,6 +5,8 @@ import roey.apel.flydubaiapp.core.util.DataError
 import roey.apel.flydubaiapp.core.util.UiText
 import roey.apel.flydubaiapp.core.util.toUiText
 
+// TODO: could even be placed in mapper folder
+
 fun AuthInputError.toUiText(): UiText = when (this) {
     AuthInputError.INVALID_EMAIL -> UiText.StringResource(R.string.auth_error_invalid_email)
     AuthInputError.PASSWORD_REQUIRED -> UiText.StringResource(R.string.auth_error_password_required)

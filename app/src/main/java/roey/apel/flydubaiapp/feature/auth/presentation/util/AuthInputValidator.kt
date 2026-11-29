@@ -4,6 +4,9 @@ import roey.apel.flydubaiapp.core.util.EmptyResult
 import roey.apel.flydubaiapp.core.util.Error
 import roey.apel.flydubaiapp.core.util.Result
 
+// TODO: I would treat a validator as a usecase - move to domain and make it a singleton class.
+// this is handling business logic so this does not belong inside presentation
+
 enum class AuthInputError : Error {
     INVALID_EMAIL,
     PASSWORD_REQUIRED,

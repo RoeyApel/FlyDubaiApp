@@ -4,6 +4,7 @@ import roey.apel.flydubaiapp.core.util.EmptyResult
 import roey.apel.flydubaiapp.core.util.Error
 import roey.apel.flydubaiapp.feature.booking.domain.model.PaymentCard
 
+// TODO: same thing, domain usecase
 enum class PaymentCardError : Error {
     EMPTY_HOLDER_NAME,
     INVALID_NUMBER,

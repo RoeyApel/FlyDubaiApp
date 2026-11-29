@@ -11,4 +11,5 @@ data class RideSummaryUi(
     val formattedDuration: String,
 )
 
+// TODO: stay consistent - either use mappers or directly after the data class
 fun Ride.toRideSummaryUi(): RideSummaryUi = TODO("Format the ride for the summary card")

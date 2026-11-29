@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
+// TODO: belongs in components
 /** Collects one-time ViewModel events (navigation, snackbars) only while the screen is STARTED. */
 @Composable
 fun <T> ObserveAsEvents(

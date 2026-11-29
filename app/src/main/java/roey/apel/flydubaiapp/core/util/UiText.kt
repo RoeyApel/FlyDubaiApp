@@ -1,5 +1,7 @@
 package roey.apel.flydubaiapp.core.util
 
+// TODO: belongs in presentation layer
+
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable

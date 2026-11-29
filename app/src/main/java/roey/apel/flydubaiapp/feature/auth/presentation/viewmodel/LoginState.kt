@@ -1,7 +1,7 @@
 package roey.apel.flydubaiapp.feature.auth.presentation.viewmodel
 
 import androidx.compose.runtime.Stable
-import roey.apel.flydubaiapp.core.util.UiText
+import roey.apel.flydubaiapp.core.presentation.util.UiText
 
 @Stable
 data class LoginState(

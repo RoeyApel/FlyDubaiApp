@@ -11,7 +11,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.compose.viewmodel.koinViewModel
 import roey.apel.flydubaiapp.core.presentation.theme.FlyDubaiTheme
-import roey.apel.flydubaiapp.core.util.ObserveAsEvents
+import roey.apel.flydubaiapp.core.presentation.component.ObserveAsEvents
 import roey.apel.flydubaiapp.feature.history.presentation.viewmodel.HistoryAction
 import roey.apel.flydubaiapp.feature.history.presentation.viewmodel.HistoryEvent
 import roey.apel.flydubaiapp.feature.history.presentation.viewmodel.HistoryState

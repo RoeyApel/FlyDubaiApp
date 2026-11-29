@@ -3,8 +3,8 @@ package roey.apel.flydubaiapp.feature.auth.data.remote.api
 import io.ktor.client.HttpClient
 import org.koin.core.annotation.Single
 import roey.apel.flydubaiapp.core.data.remote.api.post
-import roey.apel.flydubaiapp.core.util.DataError
-import roey.apel.flydubaiapp.core.util.Result
+import roey.apel.flydubaiapp.core.domain.util.DataError
+import roey.apel.flydubaiapp.core.domain.util.Result
 import roey.apel.flydubaiapp.feature.auth.data.remote.model.AuthResponseDto
 import roey.apel.flydubaiapp.feature.auth.data.remote.model.LoginRequestDto
 import roey.apel.flydubaiapp.feature.auth.data.remote.model.RegisterRequestDto

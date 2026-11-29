@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.compose.viewmodel.koinViewModel
+import roey.apel.flydubaiapp.core.presentation.main.MainViewModel
 import roey.apel.flydubaiapp.core.presentation.theme.FlyDubaiTheme
 import roey.apel.flydubaiapp.navigation.AppNavGraph
 

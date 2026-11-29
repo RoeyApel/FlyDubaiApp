@@ -11,8 +11,8 @@ import io.ktor.client.statement.HttpResponse
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.SerializationException
 import roey.apel.flydubaiapp.BuildConfig
-import roey.apel.flydubaiapp.core.util.DataError
-import roey.apel.flydubaiapp.core.util.Result
+import roey.apel.flydubaiapp.core.domain.util.DataError
+import roey.apel.flydubaiapp.core.domain.util.Result
 import java.io.IOException
 
 suspend inline fun <reified Response : Any> HttpClient.get(

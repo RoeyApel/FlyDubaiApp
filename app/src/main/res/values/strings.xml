@@ -38,4 +38,31 @@
     <string name="auth_error_invalid_credentials">Wrong email or password</string>
     <string name="auth_error_email_taken">This email is already registered</string>
     <string name="auth_error_check_details">Please check the details you entered</string>
+
+    <!-- Search -->
+    <string name="search_title">Where do you want to go?</string>
+    <string name="search_subtitle">Pick your route and travel date</string>
+    <string name="search_origin_label">From</string>
+    <string name="search_destination_label">To</string>
+    <string name="search_date_label">Select date</string>
+    <string name="search_button">Search buses</string>
+    <string name="search_swap_cities">Swap origin and destination</string>
+    <string name="search_history">Trip history</string>
+    <string name="search_cities_failed">Couldn\'t load cities</string>
+    <string name="search_cities_retry">Retry</string>
+    <string name="search_date_confirm">OK</string>
+    <string name="search_date_cancel">Cancel</string>
+    <string name="search_no_cities">No cities available</string>
+
+    <!-- Results -->
+    <string name="results_title">Select your bus!</string>
+    <string name="results_route">%1$s ⇄ %2$s</string>
+    <string name="results_back">Back</string>
+    <string name="results_empty">No buses found for this day</string>
+    <string name="results_failed">Couldn\'t load buses</string>
+    <string name="results_retry">Retry</string>
+
+    <string name="bus_type_ac_sleeper">A/C Sleeper (2+2)</string>
+    <string name="bus_type_ac_seater">A/C Seater (2+2)</string>
+    <string name="bus_type_non_ac_seater">Non A/C Seater (2+2)</string>
 </resources>

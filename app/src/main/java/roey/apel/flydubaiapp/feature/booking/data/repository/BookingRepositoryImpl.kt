@@ -3,8 +3,8 @@ package roey.apel.flydubaiapp.feature.booking.data.repository
 import kotlinx.coroutines.flow.Flow
 import org.koin.core.annotation.Single
 import roey.apel.flydubaiapp.core.domain.model.Ride
-import roey.apel.flydubaiapp.core.util.DataError
-import roey.apel.flydubaiapp.core.util.Result
+import roey.apel.flydubaiapp.core.domain.util.DataError
+import roey.apel.flydubaiapp.core.domain.util.Result
 import roey.apel.flydubaiapp.feature.booking.data.local.dao.BookingDao
 import roey.apel.flydubaiapp.feature.booking.data.remote.api.BookingApi
 import roey.apel.flydubaiapp.feature.booking.domain.model.Booking

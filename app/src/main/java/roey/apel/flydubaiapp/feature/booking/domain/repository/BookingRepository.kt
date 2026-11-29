@@ -2,8 +2,8 @@ package roey.apel.flydubaiapp.feature.booking.domain.repository
 
 import kotlinx.coroutines.flow.Flow
 import roey.apel.flydubaiapp.core.domain.model.Ride
-import roey.apel.flydubaiapp.core.util.DataError
-import roey.apel.flydubaiapp.core.util.Result
+import roey.apel.flydubaiapp.core.domain.util.DataError
+import roey.apel.flydubaiapp.core.domain.util.Result
 import roey.apel.flydubaiapp.feature.booking.domain.model.Booking
 import roey.apel.flydubaiapp.feature.booking.domain.model.PaymentCard
 import roey.apel.flydubaiapp.feature.booking.domain.model.Seat

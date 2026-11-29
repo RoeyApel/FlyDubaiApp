@@ -1,13 +1,16 @@
 package roey.apel.flydubaiapp.feature.search.data.repository
 
-import org.koin.core.annotation.Single
-import roey.apel.flydubaiapp.core.domain.model.City
-import roey.apel.flydubaiapp.core.domain.model.Ride
-import roey.apel.flydubaiapp.core.util.DataError
-import roey.apel.flydubaiapp.core.util.Result
-import roey.apel.flydubaiapp.feature.search.data.remote.api.SearchApi
-import roey.apel.flydubaiapp.feature.search.domain.repository.SearchRepository
 import java.time.LocalDate
+import org.koin.core.annotation.Single
+import roey.apel.flydubaiapp.core.data.mapper.toCity
+import roey.apel.flydubaiapp.core.domain.model.City
+import roey.apel.flydubaiapp.core.domain.util.DataError
+import roey.apel.flydubaiapp.core.domain.util.Result
+import roey.apel.flydubaiapp.core.domain.util.map
+import roey.apel.flydubaiapp.feature.search.data.mapper.toRideSearchResult
+import roey.apel.flydubaiapp.feature.search.data.remote.api.SearchApi
+import roey.apel.flydubaiapp.feature.search.domain.model.RideSearchResult
+import roey.apel.flydubaiapp.feature.search.domain.repository.SearchRepository
 
 @Single(binds = [SearchRepository::class])
 class SearchRepositoryImpl(
@@ -15,12 +18,16 @@ class SearchRepositoryImpl(
 ) : SearchRepository {
 
     override suspend fun getCities(): Result<List<City>, DataError.Network> =
-        TODO("searchApi.getCities().map { it.map(CityDto::toCity) }")
+        searchApi.getCities().map { cities -> cities.map { it.toCity() } }
 
     override suspend fun searchRides(
         originCityId: Int,
         destinationCityId: Int,
         date: LocalDate,
-    ): Result<List<Ride>, DataError.Network> =
-        TODO("searchApi.searchRides(...).map { it.rides.map(RideDto::toRide) }")
+    ): Result<RideSearchResult, DataError.Network> = searchApi.searchRides(
+        originCityId = originCityId,
+        destinationCityId = destinationCityId,
+        // LocalDate.toString() is ISO yyyy-MM-dd, the format GET /rides expects.
+        date = date.toString(),
+    ).map { it.toRideSearchResult() }
 }

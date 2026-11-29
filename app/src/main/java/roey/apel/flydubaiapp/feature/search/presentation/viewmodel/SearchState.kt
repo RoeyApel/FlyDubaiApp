@@ -9,4 +9,8 @@ data class SearchState(
     val destinationCity: City? = null,
     val date: LocalDate? = null,
     val isLoadingCities: Boolean = false,
-)
+    val hasCitiesLoadFailed: Boolean = false,
+) {
+    val canSearch: Boolean
+        get() = originCity != null && destinationCity != null && date != null
+}

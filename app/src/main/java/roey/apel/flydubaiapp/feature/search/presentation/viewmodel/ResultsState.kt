@@ -8,4 +8,8 @@ data class ResultsState(
     val formattedDate: String = "",
     val rides: List<RideUi> = emptyList(),
     val isLoading: Boolean = false,
-)
+    val hasLoadFailed: Boolean = false,
+) {
+    val isEmpty: Boolean
+        get() = !isLoading && !hasLoadFailed && rides.isEmpty()
+}

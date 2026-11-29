@@ -41,14 +41,14 @@ import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 import roey.apel.flydubaiapp.R
 import roey.apel.flydubaiapp.core.presentation.theme.FlyDubaiTheme
-import roey.apel.flydubaiapp.core.util.ObserveAsEvents
-import roey.apel.flydubaiapp.core.util.UiText
+import roey.apel.flydubaiapp.core.presentation.component.ObserveAsEvents
+import roey.apel.flydubaiapp.core.presentation.util.UiText
 import roey.apel.flydubaiapp.designsystem.component.FlyDubaiPrimaryButton
 import roey.apel.flydubaiapp.designsystem.modifier.testTag
 import roey.apel.flydubaiapp.feature.auth.presentation.component.AuthHeader
 import roey.apel.flydubaiapp.feature.auth.presentation.component.AuthTextField
 import roey.apel.flydubaiapp.feature.auth.presentation.component.PasswordTextField
-import roey.apel.flydubaiapp.feature.auth.presentation.util.AuthInputValidator
+import roey.apel.flydubaiapp.feature.auth.domain.usecase.AuthInputValidator
 import roey.apel.flydubaiapp.feature.auth.presentation.viewmodel.RegisterAction
 import roey.apel.flydubaiapp.feature.auth.presentation.viewmodel.RegisterEvent
 import roey.apel.flydubaiapp.feature.auth.presentation.viewmodel.RegisterState

@@ -1,7 +1,5 @@
 package roey.apel.flydubaiapp.feature.booking.presentation.model
 
-import roey.apel.flydubaiapp.core.domain.model.Ride
-
 /** The trip summary card above the seat map. */
 data class RideSummaryUi(
     val formattedTimeRange: String,
@@ -10,5 +8,3 @@ data class RideSummaryUi(
     val formattedPrice: String,
     val formattedDuration: String,
 )
-
-fun Ride.toRideSummaryUi(): RideSummaryUi = TODO("Format the ride for the summary card")

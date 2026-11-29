@@ -4,8 +4,8 @@ import io.ktor.client.HttpClient
 import org.koin.core.annotation.Single
 import roey.apel.flydubaiapp.core.data.remote.api.get
 import roey.apel.flydubaiapp.core.data.remote.model.CityDto
-import roey.apel.flydubaiapp.core.util.DataError
-import roey.apel.flydubaiapp.core.util.Result
+import roey.apel.flydubaiapp.core.domain.util.DataError
+import roey.apel.flydubaiapp.core.domain.util.Result
 import roey.apel.flydubaiapp.feature.search.data.remote.model.RideSearchResponseDto
 
 @Single

@@ -51,7 +51,7 @@ object HttpClientFactory {
                 ?: return@onResponse // e.g. a wrong password on /auth/login: no session to end.
             // Only clear it if it's still the stored token, so a late 401 can't undo a newer login.
             if (rejectedToken == sessionStorage.getAccessToken()) {
-                sessionStorage.setAccessToken(null)
+                sessionStorage.clearSession()
             }
         }
     }

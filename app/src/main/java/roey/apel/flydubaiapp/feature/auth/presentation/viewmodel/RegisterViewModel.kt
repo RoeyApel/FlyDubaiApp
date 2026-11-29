@@ -12,16 +12,17 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
-import roey.apel.flydubaiapp.core.util.errorOrNull
-import roey.apel.flydubaiapp.core.util.onFailure
+import roey.apel.flydubaiapp.core.domain.util.errorOrNull
+import roey.apel.flydubaiapp.core.domain.util.onFailure
 import roey.apel.flydubaiapp.feature.auth.domain.repository.AuthRepository
-import roey.apel.flydubaiapp.feature.auth.presentation.util.AuthInputValidator
-import roey.apel.flydubaiapp.feature.auth.presentation.util.toRegisterUiText
-import roey.apel.flydubaiapp.feature.auth.presentation.util.toUiText
+import roey.apel.flydubaiapp.feature.auth.domain.usecase.AuthInputValidator
+import roey.apel.flydubaiapp.feature.auth.presentation.mapper.toRegisterUiText
+import roey.apel.flydubaiapp.feature.auth.presentation.mapper.toUiText
 
 @KoinViewModel
 class RegisterViewModel(
     private val authRepository: AuthRepository,
+    private val authInputValidator: AuthInputValidator,
     private val savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -90,9 +91,9 @@ class RegisterViewModel(
     }
 
     private fun RegisterState.validated(): RegisterState {
-        val nameError = AuthInputValidator.validateName(name).errorOrNull()
-        val emailError = AuthInputValidator.validateEmail(email).errorOrNull()
-        val passwordError = AuthInputValidator.validateNewPassword(password).errorOrNull()
+        val nameError = authInputValidator.validateName(name).errorOrNull()
+        val emailError = authInputValidator.validateEmail(email).errorOrNull()
+        val passwordError = authInputValidator.validateNewPassword(password).errorOrNull()
         return copy(
             nameError = nameError?.takeIf { Field.NAME in touchedFields }?.toUiText(),
             emailError = emailError?.takeIf { Field.EMAIL in touchedFields }?.toUiText(),

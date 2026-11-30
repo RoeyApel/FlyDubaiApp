@@ -7,6 +7,8 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "bookings")
 data class BookingEntity(
     @PrimaryKey val id: Int,
+    /** The account that bought the trip, so each user only sees their own history. */
+    val userId: Int,
     val originCityName: String,
     val destinationCityName: String,
     val departureAtEpochMillis: Long,

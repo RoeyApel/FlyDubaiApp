@@ -4,10 +4,8 @@ import kotlin.time.Instant
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -95,24 +93,6 @@ class ResultsViewModelTest {
 
         assertFalse(viewModel.state.value.hasLoadFailed)
         assertEquals(1, viewModel.state.value.rides.size)
-    }
-
-    @Test
-    fun `ride click navigates to seat selection`() = runTest {
-        val viewModel = viewModel()
-
-        viewModel.onAction(ResultsAction.OnRideClick(7))
-
-        assertEquals(ResultsEvent.NavigateToSeatSelection(7), viewModel.events.first())
-    }
-
-    @Test
-    fun `back click navigates back`() = runTest {
-        val viewModel = viewModel()
-
-        viewModel.onAction(ResultsAction.OnBackClick)
-
-        assertEquals(ResultsEvent.NavigateBack, viewModel.events.first())
     }
 }
 

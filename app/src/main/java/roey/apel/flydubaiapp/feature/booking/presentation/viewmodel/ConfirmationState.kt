@@ -5,4 +5,5 @@ data class ConfirmationState(
     val formattedAmountPaid: String = "",
     val cardLast4: String = "",
     val isLoading: Boolean = false,
+    val hasLoadFailed: Boolean = false,
 )

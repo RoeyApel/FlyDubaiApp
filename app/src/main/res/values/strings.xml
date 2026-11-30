@@ -48,6 +48,12 @@
     <string name="search_button">Search buses</string>
     <string name="search_swap_cities">Swap origin and destination</string>
     <string name="search_history">Trip history</string>
+    <string name="search_greeting">Hey %1$s!</string>
+    <string name="search_logout">Log out</string>
+    <string name="search_logout_title">Log out?</string>
+    <string name="search_logout_message">You will need to sign in again to book or see your trips.</string>
+    <string name="search_logout_confirm">Log out</string>
+    <string name="search_logout_cancel">Stay signed in</string>
     <string name="search_cities_failed">Couldn\'t load cities</string>
     <string name="search_cities_retry">Retry</string>
     <string name="search_date_confirm">OK</string>
@@ -61,6 +67,56 @@
     <string name="results_empty">No buses found for this day</string>
     <string name="results_failed">Couldn\'t load buses</string>
     <string name="results_retry">Retry</string>
+
+    <!-- Shared -->
+    <string name="common_back">Back</string>
+    <string name="common_retry">Retry</string>
+
+    <!-- Seat selection -->
+    <string name="seat_title">Select your seat</string>
+    <string name="seat_buy">Buy ticket</string>
+    <string name="seat_failed">Couldn\'t load the seat map</string>
+    <string name="seat_selection_taken">Seat %1$s was just booked by someone else. Please pick another one</string>
+    <string name="seat_legend_booked">Booked</string>
+    <string name="seat_legend_available">Available</string>
+    <string name="seat_legend_selected">Selected</string>
+    <string name="seat_legend_your_seat">Your seat</string>
+    <string name="seat_description_available">Seat %1$s, available</string>
+    <string name="seat_description_booked">Seat %1$s, already booked</string>
+    <string name="seat_description_selected">Seat %1$s, selected</string>
+    <string name="seat_description_mine">Seat %1$s, your seat</string>
+
+    <!-- Payment -->
+    <string name="payment_title">Payment</string>
+    <string name="payment_subtitle">Seat %1$s</string>
+    <string name="payment_full_name_label">Full name</string>
+    <string name="payment_card_number_label">Card number</string>
+    <string name="payment_expiry_label">Expiry</string>
+    <string name="payment_expiry_placeholder">MM/YY</string>
+    <string name="payment_cvv_label">CVV</string>
+    <string name="payment_pay_button">Pay</string>
+    <string name="payment_pay_button_with_price">Pay %1$s</string>
+    <string name="payment_error_name">Enter the name on the card</string>
+    <string name="payment_error_number">Enter a valid card number</string>
+    <string name="payment_error_expiry_invalid">Enter the expiry as MM/YY</string>
+    <string name="payment_error_expired">This card has expired</string>
+    <string name="payment_error_cvv">Enter the 3 or 4 digit CVV</string>
+    <string name="payment_error_rejected">The payment was rejected. Check the card details, or the bus may have already left</string>
+
+    <!-- Confirmation -->
+    <string name="confirmation_title">Ticket payment successful</string>
+    <string name="confirmation_transaction">Transaction number: %1$s</string>
+    <string name="confirmation_amount_paid">Amount paid: %1$s</string>
+    <string name="confirmation_paid_with">Paid with card ending %1$s</string>
+    <string name="confirmation_details_failed">We couldn\'t load the payment details, but your ticket is booked. Find it under My trips</string>
+    <string name="confirmation_back_home">Back to home</string>
+    <string name="confirmation_view_trips">View my trips</string>
+
+    <!-- History -->
+    <string name="history_title">My trips</string>
+    <string name="history_empty">You haven\'t booked any trips yet</string>
+    <string name="history_bus_and_seat">%1$s · Seat %2$s</string>
+    <string name="history_transaction">Transaction: %1$s</string>
 
     <string name="bus_type_ac_sleeper">A/C Sleeper (2+2)</string>
     <string name="bus_type_ac_seater">A/C Seater (2+2)</string>

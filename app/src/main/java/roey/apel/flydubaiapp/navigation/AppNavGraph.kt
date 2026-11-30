@@ -34,6 +34,11 @@ fun AppNavGraph(
         backStack.clear()
         backStack.add(SearchRoute.Search)
     }
+    // Finished booking flows are dropped from the stack, so back from the history lands on the home screen.
+    val navigateToHomeThenHistory: () -> Unit = {
+        navigateToHome()
+        backStack.add(HistoryRoute.History)
+    }
 
     // Runs on login, logout, token expiry and 401s, and when a restored back stack no longer
     // matches the session. Auth screens are only reachable while logged out, and vice versa.
@@ -68,6 +73,7 @@ fun AppNavGraph(
                 navigate = navigate,
                 onBack = onBack,
                 onBackToHome = navigateToHome,
+                onNavigateToHistory = navigateToHomeThenHistory,
             )
             historyEntries(onBack = onBack)
         },

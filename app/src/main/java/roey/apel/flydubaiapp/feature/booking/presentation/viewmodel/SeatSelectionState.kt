@@ -9,4 +9,8 @@ data class SeatSelectionState(
     val seats: List<List<SeatUi>> = emptyList(),
     val selectedSeat: Seat? = null,
     val isLoading: Boolean = false,
-)
+    val hasLoadFailed: Boolean = false,
+) {
+    val canBuy: Boolean
+        get() = selectedSeat != null
+}

@@ -12,9 +12,9 @@ interface BookingDao {
     @Upsert
     suspend fun upsert(booking: BookingEntity)
 
-    @Query("SELECT * FROM bookings ORDER BY departureAtEpochMillis DESC")
-    fun observeAll(): Flow<List<BookingEntity>>
+    @Query("SELECT * FROM bookings WHERE userId = :userId ORDER BY departureAtEpochMillis DESC")
+    fun observeAll(userId: Int): Flow<List<BookingEntity>>
 
-    @Query("SELECT * FROM bookings WHERE id = :bookingId")
-    suspend fun getById(bookingId: Int): BookingEntity?
+    @Query("SELECT * FROM bookings WHERE userId = :userId AND id = :bookingId")
+    suspend fun getById(userId: Int, bookingId: Int): BookingEntity?
 }

@@ -10,6 +10,7 @@ fun EntryProviderScope<NavKey>.bookingEntries(
     navigate: (NavKey) -> Unit,
     onBack: () -> Unit,
     onBackToHome: () -> Unit,
+    onNavigateToHistory: () -> Unit,
 ) {
     entry<BookingRoute.SeatSelection> { route ->
         SeatSelectionRoot(
@@ -31,6 +32,7 @@ fun EntryProviderScope<NavKey>.bookingEntries(
         ConfirmationRoot(
             route = route,
             onBackToHome = onBackToHome,
+            onNavigateToHistory = onNavigateToHistory,
         )
     }
 }

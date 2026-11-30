@@ -43,7 +43,7 @@ import roey.apel.flydubaiapp.core.presentation.component.ObserveAsEvents
 import roey.apel.flydubaiapp.core.presentation.util.UiText
 import roey.apel.flydubaiapp.feature.search.presentation.util.ResultsTestTags
 import roey.apel.flydubaiapp.feature.search.presentation.util.resultsTag
-import roey.apel.flydubaiapp.feature.search.presentation.component.MessageWithRetry
+import roey.apel.flydubaiapp.core.presentation.component.MessageWithRetry
 import roey.apel.flydubaiapp.feature.search.presentation.component.RideCard
 import roey.apel.flydubaiapp.feature.search.presentation.model.RideUi
 import roey.apel.flydubaiapp.feature.search.presentation.navigation.SearchRoute
@@ -66,8 +66,6 @@ fun ResultsRoot(
 
     ObserveAsEvents(viewModel.events) { event ->
         when (event) {
-            is ResultsEvent.NavigateToSeatSelection -> onNavigateToSeatSelection(event.rideId)
-            ResultsEvent.NavigateBack -> onBack()
             is ResultsEvent.ShowError -> scope.launch {
                 snackbarHostState.showSnackbar(event.message.asString(context))
             }
@@ -77,6 +75,8 @@ fun ResultsRoot(
     ResultsScreen(
         state = state,
         onAction = viewModel::onAction,
+        onBackClick = onBack,
+        onRideClick = onNavigateToSeatSelection,
         snackbarHostState = snackbarHostState,
     )
 }
@@ -85,6 +85,8 @@ fun ResultsRoot(
 fun ResultsScreen(
     state: ResultsState,
     onAction: (ResultsAction) -> Unit,
+    onBackClick: () -> Unit,
+    onRideClick: (rideId: Int) -> Unit,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     Scaffold(
@@ -101,7 +103,7 @@ fun ResultsScreen(
                 title = stringResource(R.string.results_title),
                 navigationIcon = {
                     IconButton(
-                        onClick = { onAction(ResultsAction.OnBackClick) },
+                        onClick = onBackClick,
                         modifier = Modifier.resultsTag(ResultsTestTags.BACK_BUTTON),
                     ) {
                         Icon(
@@ -164,7 +166,7 @@ fun ResultsScreen(
                         items(items = state.rides, key = { it.id }) { ride ->
                             RideCard(
                                 ride = ride,
-                                onClick = { onAction(ResultsAction.OnRideClick(ride.id)) },
+                                onClick = { onRideClick(ride.id) },
                                 modifier = Modifier.resultsTag(ResultsTestTags.ride(ride.id)),
                             )
                         }
@@ -193,6 +195,8 @@ private fun ResultsScreenPreview() {
                 rides = PreviewRides,
             ),
             onAction = {},
+            onBackClick = {},
+            onRideClick = {},
         )
     }
 }
@@ -208,6 +212,8 @@ private fun ResultsScreenEmptyPreview() {
                 formattedDate = "Thursday, December 3, 2026",
             ),
             onAction = {},
+            onBackClick = {},
+            onRideClick = {},
         )
     }
 }
@@ -219,6 +225,8 @@ private fun ResultsScreenFailedPreview() {
         ResultsScreen(
             state = ResultsState(formattedDate = "Thursday, December 3, 2026", hasLoadFailed = true),
             onAction = {},
+            onBackClick = {},
+            onRideClick = {},
         )
     }
 }

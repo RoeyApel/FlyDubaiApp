@@ -31,7 +31,9 @@ class CoreModule {
 
     @Single
     fun database(context: Context): FlyDubaiDatabase =
-        Room.databaseBuilder(context, FlyDubaiDatabase::class.java, "flydubai.db").build()
+        Room.databaseBuilder(context, FlyDubaiDatabase::class.java, "flydubai.db")
+            .addMigrations(FlyDubaiDatabase.MIGRATION_1_2)
+            .build()
 
     @Single
     fun bookingDao(database: FlyDubaiDatabase): BookingDao = database.bookingDao()

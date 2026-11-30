@@ -10,4 +10,10 @@ object FlyDubaiColors {
     val SeatBooked = Color(0xFFDCD3F0)
     val SeatAvailable = Color(0xFFEAEAEA)
     val SuccessGreen = Color(0xFF2EBD85)
+
+    /** The seat being picked right now. */
+    val SeatSelected = Orange
+
+    /** A seat the user already bought: green like the payment success screen. */
+    val SeatMine = SuccessGreen
 }

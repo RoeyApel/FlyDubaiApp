@@ -1,4 +1,4 @@
-package roey.apel.flydubaiapp.feature.search.presentation.component
+package roey.apel.flydubaiapp.core.presentation.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

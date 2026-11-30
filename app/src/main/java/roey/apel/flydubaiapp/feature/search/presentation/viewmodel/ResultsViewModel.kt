@@ -43,12 +43,6 @@ class ResultsViewModel(
 
     fun onAction(action: ResultsAction) {
         when (action) {
-            is ResultsAction.OnRideClick -> viewModelScope.launch {
-                _events.send(ResultsEvent.NavigateToSeatSelection(action.rideId))
-            }
-            ResultsAction.OnBackClick -> viewModelScope.launch {
-                _events.send(ResultsEvent.NavigateBack)
-            }
             ResultsAction.OnRetryClick -> loadRides()
         }
     }

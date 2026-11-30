@@ -8,9 +8,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
+import roey.apel.flydubaiapp.core.domain.repository.SessionStorage
 import roey.apel.flydubaiapp.core.domain.util.Result
 import roey.apel.flydubaiapp.core.presentation.mapper.toUiText
 import roey.apel.flydubaiapp.feature.search.domain.repository.SearchRepository
@@ -18,6 +21,7 @@ import roey.apel.flydubaiapp.feature.search.domain.repository.SearchRepository
 @KoinViewModel
 class SearchViewModel(
     private val searchRepository: SearchRepository,
+    private val sessionStorage: SessionStorage,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(SearchState())
@@ -27,6 +31,7 @@ class SearchViewModel(
     val events: Flow<SearchEvent> = _events.receiveAsFlow()
 
     init {
+        observeUser()
         loadCities()
     }
 
@@ -50,11 +55,25 @@ class SearchViewModel(
             }
             is SearchAction.OnDateSelect -> _state.update { it.copy(date = action.date) }
             SearchAction.OnSearchClick -> search()
-            SearchAction.OnHistoryClick -> viewModelScope.launch {
-                _events.send(SearchEvent.NavigateToHistory)
-            }
             SearchAction.OnRetryLoadCitiesClick -> loadCities()
+            SearchAction.OnLogoutClick -> _state.update { it.copy(isLogoutDialogVisible = true) }
+            SearchAction.OnLogoutDismiss -> _state.update { it.copy(isLogoutDialogVisible = false) }
+            SearchAction.OnLogoutConfirm -> logout()
         }
+    }
+
+    private fun observeUser() {
+        sessionStorage.observeUser()
+            .onEach { user ->
+                _state.update { it.copy(userFirstName = user?.name?.trim()?.substringBefore(' ')?.ifEmpty { null }) }
+            }
+            .launchIn(viewModelScope)
+    }
+
+    /** Clearing the session is all it takes: the app's nav graph sends a logged-out user to the login screen. */
+    private fun logout() {
+        _state.update { it.copy(isLogoutDialogVisible = false) }
+        viewModelScope.launch { sessionStorage.clearSession() }
     }
 
     private fun loadCities() {

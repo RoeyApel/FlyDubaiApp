@@ -15,6 +15,8 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import roey.apel.flydubaiapp.core.FakeSessionStorage
+import roey.apel.flydubaiapp.core.TestUser
 import roey.apel.flydubaiapp.core.domain.model.City
 import roey.apel.flydubaiapp.feature.search.domain.model.RideSearchResult
 import roey.apel.flydubaiapp.core.domain.util.DataError
@@ -41,7 +43,39 @@ class SearchViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModel() = SearchViewModel(repository)
+    private val session = FakeSessionStorage(TestUser)
+
+    private fun viewModel() = SearchViewModel(repository, session)
+
+    @Test
+    fun `greets the signed-in user by first name`() {
+        val viewModel = viewModel()
+        assertEquals("Roey", viewModel.state.value.userFirstName)
+
+        session.user.value = TestUser.copy(name = "  Dana  ")
+        assertEquals("Dana", viewModel.state.value.userFirstName)
+
+        session.user.value = null
+        assertNull(viewModel.state.value.userFirstName)
+    }
+
+    @Test
+    fun `logout asks first and only clears the session once confirmed`() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.onAction(SearchAction.OnLogoutClick)
+        assertTrue(viewModel.state.value.isLogoutDialogVisible)
+
+        viewModel.onAction(SearchAction.OnLogoutDismiss)
+        assertFalse(viewModel.state.value.isLogoutDialogVisible)
+        assertEquals(0, session.clearSessionCalls)
+
+        viewModel.onAction(SearchAction.OnLogoutClick)
+        viewModel.onAction(SearchAction.OnLogoutConfirm)
+        assertFalse(viewModel.state.value.isLogoutDialogVisible)
+        assertEquals(1, session.clearSessionCalls)
+        assertNull(session.user.value)
+    }
 
     @Test
     fun `loads cities on creation`() {
@@ -128,15 +162,6 @@ class SearchViewModelTest {
             SearchEvent.NavigateToResults(originCityId = 1, destinationCityId = 2, date = "2026-12-02"),
             viewModel.events.first(),
         )
-    }
-
-    @Test
-    fun `history click navigates to history`() = runTest {
-        val viewModel = viewModel()
-
-        viewModel.onAction(SearchAction.OnHistoryClick)
-
-        assertEquals(SearchEvent.NavigateToHistory, viewModel.events.first())
     }
 }
 

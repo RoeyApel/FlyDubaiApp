@@ -8,11 +8,14 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -56,7 +59,6 @@ fun SearchRoot(
     ObserveAsEvents(viewModel.events) { event ->
         when (event) {
             is SearchEvent.NavigateToResults -> onNavigateToResults(event.originCityId, event.destinationCityId, event.date)
-            SearchEvent.NavigateToHistory -> onNavigateToHistory()
             is SearchEvent.ShowError -> scope.launch {
                 snackbarHostState.showSnackbar(event.message.asString(context))
             }
@@ -66,6 +68,7 @@ fun SearchRoot(
     SearchScreen(
         state = state,
         onAction = viewModel::onAction,
+        onHistoryClick = onNavigateToHistory,
         snackbarHostState = snackbarHostState,
     )
 }
@@ -74,8 +77,13 @@ fun SearchRoot(
 fun SearchScreen(
     state: SearchState,
     onAction: (SearchAction) -> Unit,
+    onHistoryClick: () -> Unit,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
+    if (state.isLogoutDialogVisible) {
+        LogoutDialog(onAction = onAction)
+    }
+
     Scaffold(
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         // The header draws behind the status bar and pads itself.
@@ -88,17 +96,36 @@ fun SearchScreen(
                 .verticalScroll(rememberScrollState())
                 .navigationBarsPadding(),
         ) {
+            // With a name the greeting leads and the question becomes the subtitle, as in the mockup.
+            val firstName = state.userFirstName
             PurpleHeader(
-                title = stringResource(R.string.search_title),
-                subtitle = stringResource(R.string.search_subtitle),
+                title = if (firstName != null) {
+                    stringResource(R.string.search_greeting, firstName)
+                } else {
+                    stringResource(R.string.search_title)
+                },
+                subtitle = if (firstName != null) {
+                    stringResource(R.string.search_title)
+                } else {
+                    stringResource(R.string.search_subtitle)
+                },
                 actions = {
                     IconButton(
-                        onClick = { onAction(SearchAction.OnHistoryClick) },
+                        onClick = onHistoryClick,
                         modifier = Modifier.searchTag(SearchTestTags.HISTORY_BUTTON),
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_person),
+                            painter = painterResource(R.drawable.ic_history),
                             contentDescription = stringResource(R.string.search_history),
+                        )
+                    }
+                    IconButton(
+                        onClick = { onAction(SearchAction.OnLogoutClick) },
+                        modifier = Modifier.searchTag(SearchTestTags.LOGOUT_BUTTON),
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_logout),
+                            contentDescription = stringResource(R.string.search_logout),
                         )
                     }
                 },
@@ -125,13 +152,39 @@ fun SearchScreen(
     }
 }
 
+@Composable
+private fun LogoutDialog(onAction: (SearchAction) -> Unit) {
+    AlertDialog(
+        onDismissRequest = { onAction(SearchAction.OnLogoutDismiss) },
+        title = { Text(stringResource(R.string.search_logout_title)) },
+        text = { Text(stringResource(R.string.search_logout_message)) },
+        confirmButton = {
+            TextButton(
+                onClick = { onAction(SearchAction.OnLogoutConfirm) },
+                modifier = Modifier.searchTag(SearchTestTags.LOGOUT_CONFIRM_BUTTON),
+            ) {
+                Text(stringResource(R.string.search_logout_confirm))
+            }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = { onAction(SearchAction.OnLogoutDismiss) },
+                modifier = Modifier.searchTag(SearchTestTags.LOGOUT_CANCEL_BUTTON),
+            ) {
+                Text(stringResource(R.string.search_logout_cancel))
+            }
+        },
+        modifier = Modifier.searchTag(SearchTestTags.LOGOUT_DIALOG),
+    )
+}
+
 private val PreviewCities = listOf(City(1, "Pune"), City(2, "Mumbai"), City(3, "Nashik"))
 
 @Preview(showBackground = true)
 @Composable
 private fun SearchScreenEmptyPreview() {
     FlyDubaiTheme {
-        SearchScreen(state = SearchState(cities = PreviewCities), onAction = {})
+        SearchScreen(state = SearchState(cities = PreviewCities), onAction = {}, onHistoryClick = {})
     }
 }
 
@@ -141,12 +194,14 @@ private fun SearchScreenFilledPreview() {
     FlyDubaiTheme {
         SearchScreen(
             state = SearchState(
+                userFirstName = "Roey",
                 cities = PreviewCities,
                 originCity = PreviewCities[0],
                 destinationCity = PreviewCities[1],
                 date = LocalDate.of(2026, 12, 2),
             ),
             onAction = {},
+            onHistoryClick = {},
         )
     }
 }
@@ -155,6 +210,6 @@ private fun SearchScreenFilledPreview() {
 @Composable
 private fun SearchScreenLoadFailedPreview() {
     FlyDubaiTheme {
-        SearchScreen(state = SearchState(hasCitiesLoadFailed = true), onAction = {})
+        SearchScreen(state = SearchState(hasCitiesLoadFailed = true), onAction = {}, onHistoryClick = {})
     }
 }

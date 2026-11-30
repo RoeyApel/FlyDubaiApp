@@ -9,6 +9,8 @@ sealed interface SearchAction {
     data object OnSwapCitiesClick : SearchAction
     data class OnDateSelect(val date: LocalDate) : SearchAction
     data object OnSearchClick : SearchAction
-    data object OnHistoryClick : SearchAction
     data object OnRetryLoadCitiesClick : SearchAction
+    data object OnLogoutClick : SearchAction
+    data object OnLogoutConfirm : SearchAction
+    data object OnLogoutDismiss : SearchAction
 }

@@ -64,7 +64,6 @@ fun LoginRoot(
 
     ObserveAsEvents(viewModel.events) { event ->
         when (event) {
-            LoginEvent.NavigateToRegister -> onNavigateToRegister()
             is LoginEvent.ShowError -> scope.launch {
                 snackbarHostState.showSnackbar(event.message.asString(context))
             }
@@ -74,6 +73,7 @@ fun LoginRoot(
     LoginScreen(
         state = state,
         onAction = viewModel::onAction,
+        onRegisterClick = onNavigateToRegister,
         snackbarHostState = snackbarHostState,
     )
 }
@@ -82,6 +82,7 @@ fun LoginRoot(
 fun LoginScreen(
     state: LoginState,
     onAction: (LoginAction) -> Unit,
+    onRegisterClick: () -> Unit,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     val focusManager = LocalFocusManager.current
@@ -157,7 +158,7 @@ fun LoginScreen(
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     TextButton(
-                        onClick = { onAction(LoginAction.OnRegisterClick) },
+                        onClick = onRegisterClick,
                         enabled = !state.isLoggingIn,
                         modifier = Modifier.tag(LoginTestTags.REGISTER_BUTTON),
                     ) {
@@ -187,6 +188,7 @@ private fun LoginScreenPreview() {
         LoginScreen(
             state = LoginState(email = "roey@example.com", password = "secret123", canLogin = true),
             onAction = {},
+            onRegisterClick = {},
         )
     }
 }
@@ -201,6 +203,7 @@ private fun LoginScreenErrorPreview() {
                 emailError = UiText.DynamicString("Enter a valid email address"),
             ),
             onAction = {},
+            onRegisterClick = {},
         )
     }
 }

@@ -66,7 +66,6 @@ fun RegisterRoot(
 
     ObserveAsEvents(viewModel.events) { event ->
         when (event) {
-            RegisterEvent.NavigateToLogin -> onNavigateToLogin()
             is RegisterEvent.ShowError -> scope.launch {
                 snackbarHostState.showSnackbar(event.message.asString(context))
             }
@@ -76,6 +75,7 @@ fun RegisterRoot(
     RegisterScreen(
         state = state,
         onAction = viewModel::onAction,
+        onLoginClick = onNavigateToLogin,
         snackbarHostState = snackbarHostState,
     )
 }
@@ -84,6 +84,7 @@ fun RegisterRoot(
 fun RegisterScreen(
     state: RegisterState,
     onAction: (RegisterAction) -> Unit,
+    onLoginClick: () -> Unit,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     val focusManager = LocalFocusManager.current
@@ -179,7 +180,7 @@ fun RegisterScreen(
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     TextButton(
-                        onClick = { onAction(RegisterAction.OnLoginClick) },
+                        onClick = onLoginClick,
                         enabled = !state.isRegistering,
                         modifier = Modifier.tag(RegisterTestTags.LOGIN_BUTTON),
                     ) {
@@ -215,6 +216,7 @@ private fun RegisterScreenPreview() {
                 canRegister = true,
             ),
             onAction = {},
+            onLoginClick = {},
         )
     }
 }
@@ -233,6 +235,7 @@ private fun RegisterScreenErrorPreview() {
                 passwordError = UiText.DynamicString("Password must be at least 8 characters"),
             ),
             onAction = {},
+            onLoginClick = {},
         )
     }
 }

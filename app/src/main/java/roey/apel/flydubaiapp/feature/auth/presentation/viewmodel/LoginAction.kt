@@ -6,5 +6,4 @@ sealed interface LoginAction {
     data object OnEmailFocusLost : LoginAction
     data object OnTogglePasswordVisibility : LoginAction
     data object OnLoginClick : LoginAction
-    data object OnRegisterClick : LoginAction
 }

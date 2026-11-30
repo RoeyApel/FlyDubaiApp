@@ -9,5 +9,4 @@ sealed interface RegisterAction {
     data object OnPasswordFocusLost : RegisterAction
     data object OnTogglePasswordVisibility : RegisterAction
     data object OnRegisterClick : RegisterAction
-    data object OnLoginClick : RegisterAction
 }

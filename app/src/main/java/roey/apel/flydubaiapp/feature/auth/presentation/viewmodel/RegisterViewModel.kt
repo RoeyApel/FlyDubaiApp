@@ -58,9 +58,6 @@ class RegisterViewModel(
                 it.copy(isPasswordVisible = !it.isPasswordVisible)
             }
             RegisterAction.OnRegisterClick -> register()
-            RegisterAction.OnLoginClick -> viewModelScope.launch {
-                _events.send(RegisterEvent.NavigateToLogin)
-            }
         }
     }
 

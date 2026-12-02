@@ -3,6 +3,7 @@ package roey.apel.flydubaiapp.feature.booking.presentation.util
 import androidx.compose.ui.Modifier
 import roey.apel.flydubaiapp.designsystem.modifier.testTag
 
+// should go directly into the screen files, no reason to create a file for it
 /** Test tags for the seat selection screen and the seat grid. */
 object SeatSelectionTestTags {
     const val PREFIX = "seat_selection"

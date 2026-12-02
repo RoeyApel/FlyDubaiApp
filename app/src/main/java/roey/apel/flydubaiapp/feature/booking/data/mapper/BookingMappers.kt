@@ -11,6 +11,7 @@ import roey.apel.flydubaiapp.feature.booking.domain.model.Seat
 import roey.apel.flydubaiapp.feature.booking.domain.model.SeatMap
 import roey.apel.flydubaiapp.feature.booking.domain.model.SeatStatus
 
+// same thing
 /** The API only lists taken seats, so this builds the whole grid and marks the taken ones. Seats are 1-based. */
 fun SeatMapDto.toSeatMap(): SeatMap {
     val takenSeats = taken.associateBy { it.row to it.column }

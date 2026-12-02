@@ -5,6 +5,7 @@ import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 
+// put it in transformations folder instead, or as private objects inside the relevant textfields e.g CardNumberTextField
 /** Shows a digits-only card number in groups of four ("4242 4242 4242 4242"). The state keeps only the digits. */
 object CardNumberVisualTransformation : VisualTransformation {
     override fun filter(text: AnnotatedString): TransformedText {

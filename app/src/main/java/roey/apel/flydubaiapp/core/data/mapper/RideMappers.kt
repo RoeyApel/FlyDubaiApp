@@ -7,6 +7,7 @@ import roey.apel.flydubaiapp.core.domain.model.BusType
 import roey.apel.flydubaiapp.core.domain.model.City
 import roey.apel.flydubaiapp.core.domain.model.Ride
 
+// better to name these .toDomain()
 fun CityDto.toCity(): City = City(id = id, name = name)
 
 fun RideDto.toRide(): Ride = Ride(

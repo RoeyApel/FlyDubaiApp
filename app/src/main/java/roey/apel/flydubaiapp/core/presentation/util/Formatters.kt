@@ -8,6 +8,8 @@ import java.util.Locale
 import kotlin.time.Instant
 import kotlin.time.toJavaInstant
 
+// avoid throwing stuff in util folder at all costs, this is a perfect fit to go in mappers
+
 // Times and dates are shown in UTC, the same zone the backend uses for the search day.
 private val TimeFormatter: DateTimeFormatter =
     DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withZone(ZoneOffset.UTC)

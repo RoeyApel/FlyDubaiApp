@@ -5,6 +5,8 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 
+// move to model
+
 /** A string that is either dynamic or comes from a string resource (e.g. error messages). */
 sealed interface UiText {
     data class DynamicString(val value: String) : UiText

@@ -18,6 +18,7 @@ fun PaymentCardError.toUiText(): UiText {
 }
 
 /** On payment, 400 means the backend rejected the card (e.g. expired) or the ride has already departed. */
+// you should make a sealed interface which implements the Error interface for the payment errors instead, there is no reason why .toPaymentUiText() should be available everywhere on DataError.
 fun DataError.toPaymentUiText(): UiText = when (this) {
     DataError.Network.BAD_REQUEST -> UiText.StringResource(R.string.payment_error_rejected)
     else -> toUiText()

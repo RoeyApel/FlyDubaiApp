@@ -6,6 +6,7 @@ import roey.apel.flydubaiapp.feature.booking.domain.model.Booking
 import roey.apel.flydubaiapp.feature.booking.domain.model.Seat
 import roey.apel.flydubaiapp.feature.booking.domain.model.SeatStatus
 
+// same thing, .toDomain() or .toEntity()
 fun BookingEntity.toBooking(): Booking = Booking(
     id = id,
     originCityName = originCityName,

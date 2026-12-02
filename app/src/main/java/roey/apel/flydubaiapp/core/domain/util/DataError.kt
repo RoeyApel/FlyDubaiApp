@@ -1,5 +1,6 @@
 package roey.apel.flydubaiapp.core.domain.util
 
+// doesn't belong in util, even put it in a new folder called result.
 sealed interface DataError : Error {
     enum class Network : DataError {
         BAD_REQUEST,

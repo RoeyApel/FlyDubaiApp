@@ -1,5 +1,7 @@
 package roey.apel.flydubaiapp.core.domain.util
 
+// doesn't belong in util, even put it in a new folder called result.
+
 /** Marker for every typed error that can travel inside a [Result]. */
 interface Error
 
